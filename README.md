@@ -2,6 +2,8 @@
 
 A drop-in replacement for the Python `curses` library that renders to a web browser.
 
+For the original library documentation, see [curses — Terminal handling for character-cell displays](https://docs.python.org/3/library/curses.html).
+
 ## Usage
 
 ```python
