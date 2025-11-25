@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webcurses</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: monospace;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #screen {
+            white-space: pre;
+            line-height: 1;
+            font-size: 20px; /* Adjust as needed */
+        }
+    </style>
+</head>
+<body>
+    <div id="screen"></div>
+
+    <script>
+        const screenDiv = document.getElementById('screen');
+        const eventSource = new EventSource('/stream');
+
+        eventSource.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+            // data is expected to be an array of strings (lines)
+            screenDiv.textContent = data.join('\n');
+        };
+
+        document.addEventListener('keydown', function(event) {
+            fetch('/input', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ key: event.key, code: event.keyCode })
+            });
+            // Prevent default behavior for some keys to avoid browser scrolling etc.
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(event.key)) {
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
